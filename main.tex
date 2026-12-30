@@ -1,0 +1,719 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Linear growth of the Lanczos coefficients in the Sachdev-Ye-Kitaev model at infinite temperature},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{facts}{Facts used}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\lf}{\operatorname{lf}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\emergencystretch=2em
+\title{\LARGE\bfseries Linear growth of the Lanczos coefficients in the Sachdev--Ye--Kitaev model at infinite temperature}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider one Majorana fermion of the Sachdev--Ye--Kitaev model with $q$-body couplings, $q\ge4$ even, at infinite
+temperature and in the limit of many fermions. We prove that its Lanczos coefficients grow linearly,
+$b_n/n\to\pi/(2R_q)$, where $R_q$ is the radius of convergence of the solution of the Schwinger--Dyson equation in
+imaginary time. This is the leading-order form of the operator growth hypothesis of Parker, Cao, Avdoshkin, Scaffidi
+and Altman for this model. The spectral measure of the fermion has a continuous positive density which behaves at large frequency like an
+explicit multiple of $|\omega|^{\gamma-1}e^{-R_q|\omega|}$, $\gamma=2/(q-2)$, so the autocorrelation function is square
+integrable and tends to zero. The products $b_1\cdots b_n$ have explicit asymptotics. The proofs rest on the
+positivity of the commutator of the operator which grows $(q-1)$-ary trees with its adjoint. The same positivity gives
+$\Jc R_q\ge\pi/\sqrt{2(q-2)}$, which agrees with the known upper bound as $q\to\infty$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Sachdev--Ye--Kitaev model, operator growth, Lanczos coefficients, Krylov space,
+positive commutators, orthogonal polynomials.
+\textbf{MSC (2020):} 81Q50, 81Q10, 42C05, 05C05, 45D05.
+
+\section{Introduction}\label{sec:intro}
+Parker, Cao, Avdoshkin, Scaffidi and Altman \cite{PCASA} proposed that in a chaotic many-body system the Lanczos
+coefficients $b_n$ of a simple operator grow linearly, at the largest rate that locality allows. For the
+Sachdev--Ye--Kitaev model \cite{SY,Kit,MS} they computed the rate as $q\to\infty$ and, at $q=3,4,7,10$, found linear
+growth numerically from the large-$N$ Schwinger--Dyson equation \cite[Table~I]{PCASA}. In general the hypothesis
+reads $b_n=\alpha n+\eta+o(1)$ with constants $\alpha>0$ and $\eta$, for non-integrable many-body systems in dimension
+larger than one \cite[eq.~(12)]{PCASA}. We are not aware of a proof that $b_n/n$ converges for this model at any
+fixed $q$.
+
+The closest result is in \cite{S}: for even $q\ge4$ the limiting moments are those of a probability measure $\nu$
+whose exponential moments are finite exactly up to a radius $R_q$, and
+$\liminf b_n/n\le\pi/(2R_q)\le\limsup b_n/n$ \cite[Theorems~1--4]{S}. Exponential moments do not exclude oscillation
+of $b_n/n$. Lubinsky, Mhaskar and Saff \cite{LMS} proved Freud's conjecture on the recurrence coefficients of
+exponential weights, which gives $b_n/n\to\pi/(2R)$ for the weight $|x|^{\gamma-1}e^{-R|x|}$ (the monograph \cite{LL}
+treats exponents larger than one), and
+L\'opez Lagomasino \cite{Lopez} compared the orthogonal polynomials of two weights on the line. Using them for $\nu$
+needs information on its density, and nothing was known about $\nu$ beyond its Laplace transform. In the physics
+literature, Riemann--Hilbert analysis and Freud's law are applied to Lanczos coefficients under regularity assumptions
+on the spectral function, such as analyticity in a cone \cite{Lunt,MVW}. Avdoshkin and Dymarsky \cite{AD} related
+the growth rate to the width of the strip in which $C$ is analytic when $b_n$ depends smoothly on $n$.
+
+We prove that $b_n/n$ converges, for every even $q\ge4$. The missing information comes from positivity of a
+commutator. The strings of fermions that survive the large-$N$ limit are
+described by plane $(q-1)$-ary trees \cite{S}. Let $X$ replace one leaf of a tree by a node with $q-1$ leaves, summed
+over the leaves, so that the Liouvillian of the limit is $\Jc(X+X^*)$. Then
+\begin{equation}\label{eq:comm}
+[X^*,X]=\text{number of leaves}-\text{number of cherries}\ \ (>0),
+\end{equation}
+where a cherry is a node all of whose children are leaves (Figure~\ref{fig:tree}). The graph defined by $X$ is the
+Hasse diagram of the distributive lattice of finite rooted subtrees (the empty one included) of the infinite $(q-1)$-ary tree, the lattice of binary
+trees studied by Fomin \cite{Fomin} being the case of two children, and $X$, $X^*$ are its up and down operators.
+Formula \eqref{eq:comm} is the usual one for their commutator in such a lattice \cite[Section~2]{Stanley}. In
+Stanley's differential posets \cite{Stanley} the commutator is constant on each level, and Fomin \cite{Fomin}
+studies dual graded graphs with prescribed commutation relations; both are used to count walks. Here it varies within a level, and what matters is that it is positive: the
+anti-Hermitian part $X-X^*$ is a conjugate operator in the sense of Mourre \cite{Mourre} whose commutator with the
+Liouvillian is positive at all energies, and this bounds the density of $\nu$.
+
+\begin{theorem}\label{thm:lanczos}
+Let $q\ge4$ be even and $\gamma=2/(q-2)$. The Lanczos coefficients of $\nu$ satisfy
+\[
+\lim_{n\to\infty}\frac{b_n}{n}=\frac{\pi}{2R_q},\qquad
+b_1^2b_2^2\cdots b_n^2\sim c_q\,\alpha^{\gamma}\;\alpha^{2n}\,n!\,(\gamma)_n,\qquad\alpha=\frac{\pi}{2R_q},
+\]
+where $c_q^{\,q-2}=2q/((q-2)^2\Jc^2)$ and $(\gamma)_n=\gamma(\gamma+1)\cdots(\gamma+n-1)$.
+\end{theorem}
+
+In words, the coefficients grow linearly, and the rate is fixed by the first singularity of the Schwinger--Dyson
+solution in imaginary time, as predicted in \cite{PCASA}. This is the leading-order form $b_n=\alpha n+o(n)$ of the
+hypothesis. The form with a constant term and an error $o(1)$ remains open.
+
+\begin{theorem}\label{thm:density}
+The measure $\nu$ has a continuous, strictly positive density $\rho$, and
+\[
+\rho(\omega)\sim\frac{c_q}{\Gamma(\gamma)}\,|\omega|^{\gamma-1}e^{-R_q|\omega|},\qquad|\omega|\to\infty .
+\]
+In particular $\rho$ is bounded, and the autocorrelation function $C(t)=\int\cos(\omega t)\,\rho(\omega)\,d\omega$ is in
+$L^2(\mathbb R)$ and tends to $0$ as $t\to\infty$.
+\end{theorem}
+
+\begin{theorem}\label{thm:radius}
+$\pi/\sqrt{2(q-2)}\le\Jc R_q\le B(\tfrac12-\tfrac1q,\tfrac12)/\sqrt{2q}$, where $B$ is the beta function. Consequently
+$\Jc R_q\sqrt{2q}\to\pi$ as $q\to\infty$.
+\end{theorem}
+
+The upper bound in Theorem~\ref{thm:radius} is from \cite{S}, where the lower bound was $\pi/(2\sqrt{q-2})$. The limit
+$\Jc R_q\sqrt{2q}\to\pi$, and an expansion of the radius in powers of $1/q$ to every fixed order, are also obtained in
+\cite{Srad}, by a different lower bound. For $q=4$
+the theorem reads $1.5707\le\Jc R_4\le1.8542$, and numerically $\Jc R_4=1.78186$. In the units of \cite{MS},
+$\Jc_{\mathrm{MS}}=\Jc\sqrt{q/2}$, the rate of Theorem~\ref{thm:lanczos} tends to $\Jc_{\mathrm{MS}}$ as
+$q\to\infty$, the value found in \cite{PCASA}.
+
+All statements concern the limit in which the number $N$ of fermions is sent to infinity first. Since the finite-$N$
+autocorrelation converges to $C(t)$ at every fixed time \cite{S}, Theorem~\ref{thm:density} gives
+$\lim_{t\to\infty}\lim_{N\to\infty}C_N(t)=0$ in probability. Nothing is said about times or indices that grow with $N$.
+
+The argument runs as follows.
+\begin{enumerate}
+\item The identity \eqref{eq:comm} gives Theorem~\ref{thm:radius} (Section~\ref{sec:trees}) and a bounded density
+(Proposition~\ref{prop:bounded}).
+\item The Schwinger--Dyson equation then gives $\rho=|G|^2\rho^{*(q-1)}$, where $G$ is the Laplace transform of $C$ on
+the imaginary axis (Proposition~\ref{prop:equation}).
+\item That equation turns the second derivative of $M(\tau)=\int e^{\tau\omega}\rho(\omega)\,d\omega$ into $M^{q-1}$
+up to a lower-order term, also for complex $\tau$. So $M$ is large near the line $\Re\tau=R_q$ only near the real point
+$R_q$ (Proposition~\ref{prop:decay}), and Fourier inversion gives Theorem~\ref{thm:density}
+(Section~\ref{sec:tail}).
+\item A comparison of $\rho$ with a Meixner--Pollaczek weight gives Theorem~\ref{thm:lanczos}
+(Section~\ref{sec:lanczos}).
+\end{enumerate}
+
+\section{Trees and the commutation identity}\label{sec:trees}
+\subsection{Setting}\label{sec:setting}
+The Hamiltonian is $H=\sum_{|A|=q}J_A\Gamma_A$ on Majorana fermions $\chi_1,\dots,\chi_N$, $\Gamma_A$ being the
+Hermitian product of the $q$ fermions in $A$, with independent Gaussian couplings of
+variance $\Jc^2/(4\binom{N-1}{q-1})$; see \cite{S} for the normalization. Let $C_N(t)$ be the infinite-temperature
+autocorrelation function of $\chi_1$ and $\nu_N$ its spectral measure. By scaling we take $\Jc=1$ in all proofs.
+
+\begin{facts}
+The following are proved in \cite{S}.
+\begin{itemize}
+\item[(a)] $\nu_N$ converges weakly in probability to the only probability measure $\nu$ with moments
+$m_{2n}=h_{2n}$ and vanishing odd moments, where $h_{2n}$ counts nested histories of length $2n$
+\cite[Theorems~1 and~2]{S}.
+\item[(b)] $\int e^{\tau|\omega|}d\nu$ is finite for $\tau<R$ and infinite for $\tau>R$, where $R=R_q\in(0,\infty)$,
+and $\Jc R\le B(\frac12-\frac1q,\frac12)/\sqrt{2q}$ \cite[Theorem~3]{S}.
+\item[(c)] $M(\tau)=\int e^{\tau\omega}d\nu(\omega)$, analytic in $|\Re\tau|<R$, satisfies
+$M'(\tau)=\int_0^\tau M(\tau-u)^{q-1}M(u)\,du$, $M(0)=1$ \cite[Theorem~1]{S}.
+\item[(d)] $M(\tau)\sim c_q(R-\tau)^{-\gamma}$ as $\tau\uparrow R$ \cite[Proposition~5]{S}.
+\end{itemize}
+\end{facts}
+
+A nested history starts from the set of indices $S=\{1\}$. An \emph{opening} picks $z\in S$ and creates a set with
+parent $z$ and $q-1$ new children, which replace $z$ in $S$. A \emph{closing} removes an open set whose children are
+all in $S$, and puts its parent back. No set is open at the end.
+
+\subsection{The growth operator}
+Let $\TT$ be the set of finite plane $(q-1)$-ary trees: a tree is a single leaf $\emptyset$, or a root with an ordered
+$(q-1)$-tuple of trees. Let $k=\mathsf K(T)$ be the number of internal nodes, $\lf(T)=(q-2)k+1$ the number of leaves and
+$\ch(T)$ the number of cherries. On finitely supported vectors of $\ell^2(\TT)$ define
+\[
+X\delta_T=\sum_{\ell\text{ leaf of }T}\delta_{T+\ell},\qquad X^*\delta_T=\sum_{p\text{ cherry of }T}\delta_{T-p},
+\qquad L=X+X^*,
+\]
+where $T+\ell$ replaces the leaf $\ell$ by a node with $q-1$ leaves and $T-p$ replaces the cherry $p$ by a leaf.
+Let $X_k$ be the restriction of $X$ to trees with $k$ internal nodes and $\mathsf C$ the diagonal operator
+$\mathsf C\delta_T=(\lf(T)-\ch(T))\,\delta_T$. We write $\mathsf K$ also for the operator $\mathsf K\delta_T=\mathsf K(T)\,\delta_T$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[level distance=9mm,
+level 1/.style={sibling distance=22mm},level 2/.style={sibling distance=7mm},
+n/.style={circle,fill=black,inner sep=1.6pt},lf/.style={circle,draw,inner sep=1.6pt}]
+\node[n] {}
+ child {node[n] {} child {node[lf] {}} child {node[lf] {}} child {node[lf] {}}}
+ child {node[lf] {}}
+ child {node[n] {} child {node[lf] {}} child {node[lf] {}} child {node[lf] {}}};
+\end{tikzpicture}
+\caption{A tree for $q=4$ with three internal nodes (filled), seven leaves (open) and two cherries, the two lower
+internal nodes. Here $[X^*,X]$ equals $7-2=5$.}
+\label{fig:tree}
+\end{figure}
+
+\begin{lemma}\label{lem:comm}
+On finitely supported vectors:
+\begin{itemize}
+\item[(i)] $[X^*,X]=\mathsf C$, and $\mathsf K+1\le\mathsf C\le(q-2)\mathsf K+1$;
+\item[(ii)] $\|X_k\|^2\le1+(q-2)k(k+1)/2$;
+\item[(iii)] $L$ is essentially self-adjoint, and $\nu$ is the spectral measure of $\delta_\emptyset$ for its closure.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) We have $X^*X\delta_T=\sum_{\ell}\sum_{p}\delta_{T+\ell-p}$, where $p$ runs over the cherries of $T+\ell$. These
+are the new node at $\ell$, which gives back $T$, and the cherries of $T$ which do not have $\ell$ as a child. In
+$XX^*\delta_T=\sum_p\sum_{\ell'}\delta_{T-p+\ell'}$ the leaf $\ell'$ of $T-p$ is either $p$, which gives back $T$, or a
+leaf of $T$ which is not a child of $p$. The terms other than $\delta_T$ are therefore the same in both sums, and
+$[X^*,X]\delta_T=(\lf(T)-\ch(T))\delta_T$. Next $\ch(T)\le\mathsf K(T)$, so $\mathsf C\ge(q-3)\mathsf K+1\ge\mathsf K+1$, and $\ch(T)\ge1$ unless
+$T=\emptyset$.
+
+(ii) On trees with $k$ internal nodes (i) reads $X_k^*X_k=\mathsf C+X_{k-1}X_{k-1}^*$, so
+$\|X_k\|^2\le(q-2)k+\|X_{k-1}\|^2$ for $k\ge1$, and $\|X_0\|=1$.
+
+(iii) By (ii), $\|L\psi\|\le c\,\|(\mathsf K+1)\psi\|$, and $[\mathsf K,L]=X-X^*$ is bounded by $\mathsf K+1$ as a form. Nelson's commutator
+theorem \cite[Theorem~X.37]{RS} gives essential self-adjointness. Identify $S$ with the leaves of a tree and the open
+sets with its internal nodes, the children of a set taken in the order of their names. An opening is a step
+$T\to T+\ell$ and a closing a step $T\to T-p$, so $h_{2n}$ is the number of closed walks of length $2n$ from
+$\emptyset$, that is $\langle\delta_\emptyset,L^{2n}\delta_\emptyset\rangle$. Now use (a) and that $\nu$ is determined by
+its moments.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:radius}]
+Only the lower bound is new. The moment $\langle\delta_\emptyset,L^{2n}\delta_\emptyset\rangle$ is a sum over Dyck
+paths of products of $X_h$ and $X_h^*$, so it is at most the sum over Dyck paths of $\prod\|X_h\|^2$ over the up
+steps. By Flajolet's theorem \cite{Fla} this is the $2n$-th moment of the measure with Lanczos coefficients
+$\beta_k^2=1+(q-2)k(k-1)/2$, the bounds of Lemma~\ref{lem:comm}(ii). Now
+$\beta_k^2\le a^2k(k-1+\gamma)$ with $a^2=(q-2)/2$, because $a^2\gamma=1$. The coefficients $a^2k(k-1+\gamma)$ belong
+to a Meixner--Pollaczek measure whose moment generating function is $\cos(a\tau)^{-\gamma}$ \cite[Section~9.7]{KLS}.
+Moments increase with the Lanczos coefficients, so
+\[
+M(\tau)\le\cos\Big(\sqrt{(q-2)/2}\;\tau\Big)^{-2/(q-2)},\qquad0\le\tau<\frac{\pi}{\sqrt{2(q-2)}},
+\]
+which gives $R\ge\pi/\sqrt{2(q-2)}$. As $q\to\infty$, $\sqrt{2q}$ times each of the two bounds tends to $\pi$.
+\end{proof}
+
+\section{The density and its equation}\label{sec:mourre}
+\subsection{A bounded density}
+\begin{proposition}\label{prop:bounded}
+$\nu$ has a density bounded by $K_q/\pi$, where $K_q=e\big(\sqrt\kappa+1/\sqrt{\kappa(q-2)}\big)^2$ and
+$\kappa=(q-2)^{3/2}/\sqrt2$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal D=\{u:\|\mathsf Ku\|<\infty\}$, on which $X$, $X^*$ and $\mathsf C$ are defined by Lemma~\ref{lem:comm}(ii). Put
+$A=\frac i2(X^*-X)$, a symmetric operator on $\mathcal D$. By Lemma~\ref{lem:comm}(i), as forms on $\mathcal D$,
+\begin{equation}\label{eq:mourre}
+i\big(\langle La,Ab\rangle-\langle Aa,Lb\rangle\big)=\langle a,\mathsf Cb\rangle .
+\end{equation}
+For the second commutator, set $W=\mathsf CX-X\mathsf C$. Opening a leaf changes $\mathsf C$ by $q-3$ or $q-2$, so $0\le W\le(q-2)X$ entry by
+entry, and $\|W_k\|\le(q-2)\|X_k\|$. Since $[\mathsf C,A]=-\frac i2(W+W^*)$ and
+$\|X_k\|^2\le\frac{q-2}{2}(k+1)(k+2)$,
+\begin{equation}\label{eq:second-comm}
+|\langle u,[\mathsf C,A]u\rangle|\le\sum_k\|W_k\|\,\|u_k\|\,\|u_{k+1}\|\le\kappa\,\langle u,(\mathsf K+1)u\rangle\le\kappa\,\langle u,\mathsf Cu\rangle ,
+\end{equation}
+where $u_k$ is the part of $u$ with $k$ internal nodes. Since $i[\mathsf C,A]$ is symmetric, \eqref{eq:second-comm} implies
+$|\langle a,[\mathsf C,A]b\rangle|\le\kappa\|\mathsf C^{1/2}a\|\,\|\mathsf C^{1/2}b\|$.
+
+Fix $z$ with $\Im z=\mu>0$ and $\varepsilon>0$, and let $T_\varepsilon=L-z-i\varepsilon \mathsf C$ on $\mathcal D$. Then
+$-\Im\langle u,T_\varepsilon u\rangle=\mu\|u\|^2+\varepsilon\langle u,\mathsf Cu\rangle$, so
+$\|T_\varepsilon u\|\ge\mu\|u\|$. The operator $T_\varepsilon$ is closed, since $[L,\mathsf C]$ is form bounded by
+$\mathsf K+1$ and hence $\|(L-i\varepsilon \mathsf C)u\|^2\ge\frac{\varepsilon^2}{2}\|\mathsf Cu\|^2-c_\varepsilon\|u\|^2$. Its range
+is dense. Let $v$ be orthogonal to it, and for $s>0$ let $R_s=(1+s(\mathsf K+1))^{-1}$ and $w=R_sv$. Then
+$R_sw\in\mathcal D$, and $[L,R_s]=sR_s(X-X^*)R_s$, so
+\[
+0=\langle v,T_\varepsilon R_sw\rangle=\langle w,T_\varepsilon w\rangle+s\,\langle w,(X-X^*)R_sw\rangle .
+\]
+The imaginary part gives $\mu\|w\|^2+\varepsilon\langle w,\mathsf Cw\rangle\le c\,s\,\langle w,\mathsf Cw\rangle$, with $c$ independent of
+$s$. Hence $w=0$, and so $v=0$, when $s<\varepsilon/c$. So
+$G_\varepsilon=T_\varepsilon^{-1}$ exists, $\|G_\varepsilon\|\le1/\mu$, and $G_\varepsilon^*=(L-\bar z+i\varepsilon \mathsf C)^{-1}$.
+
+Let $\delta=\delta_\emptyset$, $u=G_\varepsilon\delta$, $u'=G_\varepsilon^*\delta$ and $F=\langle\delta,u\rangle$.
+Then $F\ne0$ and $\varepsilon\|\mathsf C^{1/2}u\|^2,\ \varepsilon\|\mathsf C^{1/2}u'\|^2\le|F|$. The resolvent identity gives
+$dF/d\varepsilon=i\langle u',\mathsf Cu\rangle$. Apply \eqref{eq:mourre} with $a=u'$, $b=u$ and use
+$Lu=\delta+zu+i\varepsilon\mathsf Cu$, $Lu'=\delta+\bar zu'-i\varepsilon\mathsf Cu'$. The terms with $z$ cancel, and
+\[
+\frac{dF}{d\varepsilon}=-\big(\langle A\delta,u\rangle-\langle u',A\delta\rangle\big)-i\varepsilon\,\langle u',[\mathsf C,A]u\rangle .
+\]
+Here $A\delta=-\frac i2X\delta$, and $\mathsf C=q-2$ on the tree with one node, so
+$\|\mathsf C^{-1/2}A\delta\|=1/(2\sqrt{q-2})$. With \eqref{eq:second-comm},
+\[
+\Big|\frac{dF}{d\varepsilon}\Big|\le\kappa|F|+\sqrt{\frac{|F|}{\varepsilon\,(q-2)}} .
+\]
+Also $\mathsf C\delta=\delta$, so $|F|\le\|\mathsf C^{1/2}u\|\le\sqrt{|F|/\varepsilon}$, that is $|F|\le1/\varepsilon$. Integrating the
+differential inequality for $\sqrt{|F|}$ from $\varepsilon$ to $\varepsilon_0=1/\kappa$ gives $|F(\varepsilon)|\le K_q$
+for all $\varepsilon\le\varepsilon_0$, uniformly in $z$. Finally, for $\varphi$ finitely supported,
+$G_\varepsilon(L-z)\varphi=\varphi+i\varepsilon G_\varepsilon \mathsf C\varphi\to\varphi$, and the vectors $(L-z)\varphi$ are
+dense by Lemma~\ref{lem:comm}(iii). Hence $G_\varepsilon\to(\bar L-z)^{-1}$ strongly, and
+$\big|\int d\nu(x)/(x-z)\big|\le K_q$ for all $\Im z>0$. So the Poisson integrals of $\nu$ are bounded by $K_q/\pi$.
+\end{proof}
+
+\subsection{The equation for the density}\label{sec:equation}
+Write $\rho$ for the density. Proposition~\ref{prop:bounded} and Plancherel's theorem give $C\in L^2$, and $|C|\le1$,
+so $C^{q-1}\in L^1$. Hence $\Sigma(z)=\int_0^\infty e^{-zt}C(t)^{q-1}dt$ is bounded and continuous on $\Re z\ge0$ and
+tends to $0$ at infinity.
+
+\begin{proposition}\label{prop:equation}
+The density may be taken continuous, even and strictly positive, and for every real $\omega$
+\begin{equation}\label{eq:rho}
+\rho(\omega)=|G(\omega)|^2\rho^{*(q-1)}(\omega),\qquad G(\omega)=\frac{1}{-i\omega+\Sigma(-i\omega)} ,
+\end{equation}
+with $|G|\le K_q$. Moreover, for every $\tau<R$ there is $c_\tau$ with $\rho(\omega)\le c_\tau e^{-\tau|\omega|}$.
+\end{proposition}
+
+\begin{proof}
+By (c), $C(t)=M(it)$ and $C'(t)=-\int_0^tC(t-s)^{q-1}C(s)\,ds$. So the Laplace transform $G_0(z)$ of $C$ equals
+$1/(z+\Sigma(z))$ for $\Re z>0$. It is the Stieltjes transform of $\nu$ up to a rotation, hence bounded by $K_q$, and
+it therefore extends continuously to $\Re z\ge0$ with the same formula. Then $\rho(\omega)=\Re G_0(-i\omega)/\pi$ is
+continuous. Since $\Re(1/w)=\Re w/|w|^2$ and $\Re\Sigma(-i\omega)=\int_0^\infty C^{q-1}\cos\omega t\,dt$ is $\pi$
+times the density of $\nu^{*(q-1)}$, we get \eqref{eq:rho}.
+
+The open set $U=\{\rho>0\}$ is nonempty and symmetric, and \eqref{eq:rho} shows that it contains $U+\dots+U$ ($q-1$
+terms). Suppose that $U$ contains $(x-r,x+r)$. Since $U$ is symmetric it also contains $(-x-r,-x+r)$, and since $q-1$
+is odd we may add $q/2$ points of the first interval to $q/2-1$ points of the second. Hence $U$ contains
+$(x-(q-1)r,x+(q-1)r)$. So $U=\mathbb R$.
+
+Let $p=(q-1)/(q-2)$ and $g_\tau(\omega)=e^{\tau\omega}\rho(\omega)$. By \eqref{eq:rho} and Young's inequality,
+$g_\tau\le K_q^2g_\tau^{*(q-1)}\le K_q^2\|g_\tau\|_p^{q-1}$. Suppose $\rho\le c\,e^{-\sigma|\omega|}$ with
+$0\le\sigma<R$. Then $g_\tau\in L^p$ whenever $p\tau-(p-1)\sigma<R$, by (b). So the same bound holds with every
+$\tau<\sigma+(R-\sigma)/p$. Starting from $\sigma=0$ and iterating reaches every $\tau<R$.
+\end{proof}
+
+\section{The tail of the density}\label{sec:tail}
+\subsection{Complex values of $M$ near $R$}\label{sec:coherence}
+For $0<\lambda<R$ and real $t$ let
+\[
+\rho_\lambda(x)=e^{(R-\lambda)x}\rho(x),\quad F_t(\lambda)=M(R-\lambda+it)=\int e^{itx}\rho_\lambda(x)\,dx,\quad
+P(\lambda)=F_0(\lambda),
+\]
+and $D_t(\lambda)=1-|F_t(\lambda)|/P(\lambda)\in[0,1]$. By (d), $P(\lambda)\sim c\lambda^{-\gamma}$ with $c=c_q$,
+$c^{q-2}=\gamma(\gamma+1)$. Multiplying \eqref{eq:rho} by $x^2$ gives
+\begin{equation}\label{eq:w}
+x^2\rho(x)=w(x)\,\rho^{*(q-1)}(x),\qquad w(x)=x^2|G(x)|^2\ge0,\qquad|w(x)-1|\le\frac{c_1}{1+|x|},
+\end{equation}
+the last because $\Sigma$ is bounded.
+
+\begin{lemma}\label{lem:ode}
+There are $\lambda_0>0$ and $c_2$ such that for $\lambda\le\lambda_0$ and all real $t$
+\[
+\partial_\lambda^2F_t=F_t^{\,q-1}+E_t,\qquad|E_t(\lambda)|\le c_2\lambda^{-\gamma-1}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\rho_\lambda^{\star}(x)=e^{(R-\lambda)x}\rho^{*(q-1)}(x)$, the $(q-1)$-fold convolution of $\rho_\lambda$. By
+\eqref{eq:w}, $\partial_\lambda^2F_t=\int e^{itx}x^2\rho_\lambda=\int e^{itx}w\,\rho_\lambda^\star$. So
+$E_t=\int(w-1)e^{itx}\rho^\star_\lambda$. The part $x<0$ is bounded. For $x\ge0$ use
+$1/(1+x)\le\int_0^{\lambda_0}e^{-sx}ds+e^{-\lambda_0x}$ and $\int e^{-sx}\rho^\star_\lambda\le P(\lambda+s)^{q-1}$.
+Since $\gamma(q-1)=\gamma+2$, the result is $O(\lambda^{-\gamma-1})$.
+\end{proof}
+
+\begin{lemma}\label{lem:limits}
+Let $\lambda_n\to0$, $t_n$ real, and $V_n(z)=M(R-\lambda_nz+it_n)/P(\lambda_n)$. A subsequence converges locally
+uniformly on $\Re z>0$, and every limit is either $0$ or $V(z)=\omega(z+a)^{-\gamma}$ with $\omega^{q-2}=1$ and
+$\Re a\ge0$. If $t_n=\beta\lambda_n$, then $V_n(z)\to(z-i\beta)^{-\gamma}$.
+\end{lemma}
+\begin{proof}
+$|V_n(z)|\le P(\lambda_n\Re z)/P(\lambda_n)\to(\Re z)^{-\gamma}$, so Montel's theorem applies, and the limit obeys
+$|V(z)|\le(\Re z)^{-\gamma}$. Lemma~\ref{lem:ode} (with $t=t_n-\lambda_n\Im z$) and $\lambda^2P^{q-2}\to c^{q-2}$ give
+$V''=\gamma(\gamma+1)V^{q-1}$. Since $2(\gamma+1)/q=\gamma$, one integration gives $V'^2=\gamma^2V^q+$const. On the
+real axis $V\to0$ and, by Cauchy's estimate, $V'\to0$, so the constant is $0$. Hence $V'=\gamma V^{q/2}$ everywhere
+or $V'=-\gamma V^{q/2}$ everywhere. If $V\not\equiv0$ it has no zero, and $(V^{-(q-2)/2})'=\mp1$. So
+$V^{q-2}=(z+a)^{-2}$ for a constant $a$, and $\Re a\ge0$ because $V$ has no pole in $\Re z>0$. If $t_n=0$ the limit is
+positive on the real axis and equals $\lim P(\lambda_ns)/P(\lambda_n)=s^{-\gamma}$. The case $t_n=\beta\lambda_n$ is
+this one shifted.
+\end{proof}
+
+In particular $\lambda P'/P\to-\gamma$ and $\lambda^2P''/P\to\gamma(\gamma+1)$.
+
+\begin{lemma}\label{lem:propagate}
+There are $\xi_0,\lambda_0>0$ and $A$ such that the following holds for every real $t$. Let $0<\xi\le\xi_0$
+and $0<\mu_1<\mu_2\le\lambda_0$. If $D_t(\mu_1)\le\xi/8$ and $A\mu_2^{\gamma+1}\le\xi$, then
+$D_t(\lambda)<\xi$ on $[\mu_1,\mu_2]$.
+\end{lemma}
+\begin{proof}
+Put $F=F_t$, $f=P-|F|=PD_t$, and at a point where $F\ne0$ let $e^{i\theta}=F/|F|$. Then
+$f=\int(1-\cos(tx-\theta))\rho_\lambda$. Differentiating $P$ and $|F|$ gives
+\[
+f'=-\int x\,(1-\cos(tx-\theta))\,\rho_\lambda,\qquad
+f''=\int x^2(1-\cos(tx-\theta))\,\rho_\lambda-\frac{\big(\Im(e^{-i\theta}F')\big)^2}{|F|} ,
+\]
+where the integrals keep $\theta$ fixed. The first shows $f'\le c_3$, since only $x<0$ contributes positively.
+
+We bound $f''$ from below where $D_t\le\xi_0$. By \eqref{eq:w} the first term of $f''$ is
+$\int(1-\cos(tx-\theta))\,w\,\rho^\star_\lambda$. Given $\eta>0$ we have $w\ge1-\eta$ outside a compact set, and
+$\rho_\lambda^\star$ has bounded mass on compact sets. So the term is at least
+\[
+(1-\eta)\int(1-\cos(tx-\theta))\rho_\lambda^\star-c_\eta\ \ge\ (1-\eta)\big(P^{q-1}-|F|^{q-1}\big)-c_\eta
+\ \ge\ (1-\eta)(q-1-\eta)P^{q-2}f-c_\eta
+\]
+if $\xi_0$ is small. For the second term, $\Im(e^{-i\theta}F')=-\int x\sin(tx-\theta)\rho_\lambda$, and
+$\int\sin(tx-\theta)\rho_\lambda=0$, so $x$ may be replaced by $x-\int x\rho_\lambda/P$. Cauchy--Schwarz and
+$\sin^2\le2(1-\cos)$ give
+\[
+\big(\Im(e^{-i\theta}F')\big)^2\le2f\Big(P''-\frac{P'^2}{P}\Big)=2f\,P\,\frac{\gamma+o(1)}{\lambda^2}.
+\]
+Altogether, since $P^{q-2}\sim\gamma(\gamma+1)\lambda^{-2}$ and
+\[
+(q-1)\gamma(\gamma+1)-2\gamma=\gamma(\gamma+1)+2,
+\]
+choosing $\eta$, $\xi_0$, $\lambda_0$ small gives $f''\ge k\lambda^{-2}f-c_4$ with $k=\gamma(\gamma+1)+1$.
+
+Let $\beta>0$ solve $\beta(\beta+1)=k$; then $\beta>\gamma$. Suppose the conclusion fails and let $b$ be the first point
+of $[\mu_1,\mu_2]$ with $D_t(b)=\xi$. On $[\mu_1,b]$ put $W=f'+\beta f/\lambda$. Then
+$(\lambda^{-\beta}W)'=\lambda^{-\beta}(f''-kf/\lambda^2)\ge-c_4\lambda^{-\beta}$, and
+$W(b)\le c_3+\beta\xi P(b)/b$. Hence, for $a\in[\mu_1,b]$,
+\[
+(a^\beta f(a))'=a^\beta W(a)\le a^{2\beta}\Big(b^{-\beta}W(b)+c_4\int_a^bs^{-\beta}ds\Big).
+\]
+Integrate over $a\in[\mu_1,b]$:
+\[
+b^\beta\xi P(b)\le\mu_1^\beta f(\mu_1)+\frac{\beta}{2\beta+1}\,\xi\,b^\beta P(b)+c_5\big(b^{\beta+1}+b^{\beta+2}\big).
+\]
+Divide by $b^\beta P(b)$. Since $f(\mu_1)=D_t(\mu_1)P(\mu_1)$, $P(\mu_1)/P(b)\le2^{1/2}(b/\mu_1)^\gamma$ for small
+$\lambda_0$, and $\beta>\gamma$, the first term is at most $2D_t(\mu_1)\le\xi/4$. Hence
+$\xi/2\le\xi/4+c_6b^{\gamma+1}$, which is impossible if $A>4c_6$.
+\end{proof}
+
+\begin{proposition}\label{prop:decay}
+For every $\varepsilon>0$ there are $\Lambda$ and $\lambda_1>0$ with $|F_t(\lambda)|\le\varepsilon P(\lambda)$ whenever
+$\lambda\le\lambda_1$ and $|t|\ge\Lambda\lambda$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1.} There are no $\lambda_n\to0$, $t_n$ with $|t_n|/\lambda_n\to\infty$ and $D_{t_n}(\lambda_n)\to0$.
+Suppose there are, and first that $t_n\to0$ along a subsequence. By Lemma~\ref{lem:limits} with
+$t_n=\pm\lambda$, $\lambda=|t_n|$, we have $D_{t_n}(|t_n|)\to d=1-2^{-\gamma/2}>0$. Lemma~\ref{lem:propagate} with
+$\mu_1=\lambda_n$, $\mu_2=|t_n|$, $\xi=\min(\xi_0,d/2)$ gives $D_{t_n}(|t_n|)<d/2$ for large $n$, a
+contradiction. Otherwise $|t_n|\ge t_0>0$ along a subsequence. For $|t|\ge t_0$ and every $\theta$,
+\[
+P(\lambda)D_t(\lambda)\ge\min_\theta\int_0^1(1-\cos(tx-\theta))\rho_\lambda\ \ge\
+\min_{[0,1]}\rho\cdot\Big(1-\sup_{|s|\ge t_0}\Big|\frac{\sin(s/2)}{s/2}\Big|\Big),
+\]
+so $D_t(\lambda)\ge a\lambda^\gamma$ with $a>0$. Choose $\mu_2$ so small that $\xi=a\mu_2^\gamma/2\le\xi_0$ and
+$A\mu_2^{\gamma+1}\le\xi$. Lemma~\ref{lem:propagate} gives $D_{t_n}(\mu_2)<a\mu_2^\gamma/2$ for large $n$, a
+contradiction.
+
+\emph{Step 2.} If the proposition fails, there are $\lambda_n\to0$ and $t_n$ with $|t_n|/\lambda_n\to\infty$ and
+$|V_n(1)|\ge\varepsilon$ in the notation of Lemma~\ref{lem:limits}. Pass to a limit $V=\omega(z+a)^{-\gamma}$, with
+$a=a_1+ia_2$. For fixed $K\ge1$,
+\[
+\frac{|F_{t_n+a_2\lambda_n}(K\lambda_n)|}{P(K\lambda_n)}=|V_n(K-ia_2)|\,\frac{P(\lambda_n)}{P(K\lambda_n)}
+\to\Big(1+\frac{a_1}{K}\Big)^{-\gamma}.
+\]
+Taking $K=K_n\to\infty$ slowly gives $D_{s_n}(\mu_n)\to0$ with $\mu_n=K_n\lambda_n\to0$, $s_n=t_n+a_2\lambda_n$ and
+$|s_n|/\mu_n\to\infty$, against Step 1.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:density}}
+\begin{proof}
+By Propositions~\ref{prop:bounded} and~\ref{prop:equation} only the asymptotics remain.
+Fix $\sigma\in(0,1/(q-1))$. First, there are $\Lambda_0,\lambda_1,c_7$ such that
+\begin{equation}\label{eq:mid}
+|F_t(\lambda)|\le c_7\,s^{-\gamma}(s/\lambda)^\sigma\qquad\text{for }\lambda\le s=\min(\lambda_1,|t|/\Lambda_0).
+\end{equation}
+Indeed, choose $\Lambda_0$ and $\lambda_1$ by Proposition~\ref{prop:decay}, with $\lambda_1<\min(1,\lambda_0)$ where
+$\lambda_0$ is as in Lemma~\ref{lem:ode}, so that $|F_t(r)|^{q-2}\le(\sigma/2)r^{-2}$ for $r\le s$. By Lemma~\ref{lem:ode}, $u=|F_t|$ satisfies for $\lambda<s$
+\[
+u(\lambda)\le u(s)+(s-\lambda)|F_t'(s)|+\int_\lambda^s(r-\lambda)\Big(\frac{\sigma}{2r^2}u(r)+c_2r^{-\gamma-1}\Big)dr .
+\]
+The terms not containing $u$ are at most $c\,s^{-\gamma}(s/\lambda)^\sigma$, because $u(s)\le P(s)$,
+$|F_t'(s)|\le c\,P(s)/s$ and $\gamma\le1$. The integral operator is positive and maps
+$r\mapsto s^{-\gamma}(s/r)^\sigma$ to at most half of itself. This gives \eqref{eq:mid}.
+
+Now let $x$ be large and $\lambda=1/x$. For every $y$,
+\[
+\rho_\lambda^\star(y)=\frac1{2\pi}\int e^{-ity}F_t(\lambda)^{q-1}dt .
+\]
+Split the integral at $|t|=\Lambda\lambda$ and $|t|=\Lambda_0\lambda_1$, with $\Lambda\ge\Lambda_0$. In the first part
+substitute $t=\lambda s$. By Lemma~\ref{lem:limits}, $F_{\lambda s}(\lambda)/P(\lambda)\to(1-is)^{-\gamma}$ uniformly
+for $|s|\le\Lambda$, so the part equals
+\[
+\lambda P(\lambda)^{q-1}\Big(\frac{1}{2\pi}\int_{-\Lambda}^{\Lambda}e^{-is\lambda y}(1-is)^{-\gamma-2}ds+o(1)\Big).
+\]
+In the middle part \eqref{eq:mid} gives $|F_t|\le c_7(\Lambda_0/|t|)^{\gamma}(|t|/(\Lambda_0\lambda))^\sigma$, and
+$\gamma(q-1)=\gamma+2>1+\sigma(q-1)$, so the part is at most $\lambda^{-\gamma-1}$ times a quantity which tends to
+$0$ as $\Lambda\to\infty$. In the last part $|F_t|\le c\lambda^{-\sigma}$, so it is at most
+\[
+(c\lambda^{-\sigma})^{q-3}\int|F_t|^2dt\le c'\lambda^{-\sigma(q-3)}\,\Big(\sup\rho_\lambda\Big)P(\lambda)
+=c'\lambda^{-\gamma-1}\,\lambda^{\zeta}\sup\rho_\lambda,\quad\zeta=1-\sigma(q-3)>0 .
+\]
+Altogether $|\rho_\lambda^\star(y)|\le\lambda^{-\gamma-1}(c_8+c_9\lambda^\zeta n(\lambda))$ for all $y$, where
+$n(\lambda)=\sup\rho_\lambda$.
+
+Next we bound $g(x)=e^{Rx}\rho(x)$. Let $\mathsf G(X)=\sup_{[0,X]}g$. For $y\ge1/(2\lambda)$, \eqref{eq:w} gives
+$\rho_\lambda(y)=w(y)y^{-2}\rho_\lambda^\star(y)\le c\,\lambda^{1-\gamma}(c_8+c_9\lambda^\zeta n(\lambda))$, and for
+$y<1/(2\lambda)$, $\rho_\lambda(y)\le\max(\sup\rho,\mathsf G(1/(2\lambda)))$. As $\gamma\le1$, this yields
+$n(\lambda)\le\mathsf G(1/(2\lambda))+c$ for small $\lambda$. Then $g(x)=e\,\rho_{1/x}(x)\le c+c\,x^{-\zeta}\mathsf
+G(x/2)$. So $\mathsf G(X)\le c+\mathsf G(X)/2$ for large $X$, and $g$ is bounded.
+
+Now $n(\lambda)$ is bounded, and at $y=x=1/\lambda$,
+\[
+x^{1-\gamma}g(x)=e\,w(x)\,\lambda^{\gamma+1}\rho^\star_\lambda(x)
+=e\,c^{q-1}\Big(\frac1{2\pi}\int_{-\Lambda}^{\Lambda}e^{-is}(1-is)^{-\gamma-2}ds+r_\Lambda(x)\Big),
+\]
+where $\limsup_x|r_\Lambda(x)|\to0$ as $\Lambda\to\infty$. The full integral divided by $2\pi$ is the density of the
+Gamma$(\gamma+2)$ law at $1$, namely $1/(e\,\Gamma(\gamma+2))$. Hence
+$g(x)x^{1-\gamma}\to c^{q-1}/\Gamma(\gamma+2)=c/\Gamma(\gamma)$, since $c^{q-2}=\gamma(\gamma+1)$.
+\end{proof}
+
+\section{The Lanczos coefficients}\label{sec:lanczos}
+\subsection{Proof of Theorem~\ref{thm:lanczos}}
+Theorem~\ref{thm:density} compares $\rho$ with an explicit weight whose recurrence coefficients are known, up to a factor
+which tends to a constant. L\'opez Lagomasino \cite{Lopez} proved relative asymptotics for two weights on the line, with
+a formula for the leading coefficients under a Lipschitz condition on the factor at infinity. Theorem~\ref{thm:density}
+gives no rate for this factor. For the Meixner--Pollaczek weight the leading coefficients follow directly from the
+convergence of the factor.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lanczos}]
+Let $\alpha=\pi/(2R)$ and let $m$ be the density of the symmetric Meixner--Pollaczek probability measure with
+$b_k^2=\alpha^2k(k-1+\gamma)$,
+\[
+m(x)=\frac{2^\gamma}{4\pi\alpha\,\Gamma(\gamma)}\Big|\Gamma\Big(\frac\gamma2+\frac{ix}{2\alpha}\Big)\Big|^2
+\sim\frac{\alpha^{-\gamma}}{\Gamma(\gamma)}|x|^{\gamma-1}e^{-R|x|}
+\]
+\cite[Section~9.7]{KLS}. By Theorem~\ref{thm:density}, $h=\rho/m$ is continuous and positive with
+$h(x)\to h_\infty=c_q\alpha^\gamma$. Let $E_n$ and $E_n^0$ be the least value of $\int p^2$ over monic $p$ of degree $n$
+against $\rho$ and against $m$, so that $E_n=b_1^2\cdots b_n^2$ and $E_n^0=\alpha^{2n}n!\,(\gamma)_n$. Let $\pi_n$ be the
+monic minimiser for $m$ and $p_n=\pi_n/\sqrt{E_n^0}$. The generating function
+$\sum_nP_n(y)z^n=(1-iz)^{-\gamma/2+iy}(1+iz)^{-\gamma/2-iy}$ of the Meixner--Pollaczek polynomials and Darboux's method
+give $P_n(y)=O(n^{\gamma/2-1})$ for bounded $y$, hence $p_n=O(n^{-1/2})$ uniformly on compact sets. So
+$p_n^2m$ is a probability density whose mass leaves every compact set.
+
+Since $h$ is bounded, $E_n\le\int\pi_n^2hm=E_n^0(h_\infty+o(1))$. For the other side, fix $\varepsilon>0$, then $A$ with
+$h\ge(1-\varepsilon)h_\infty$ for $|x|>A$, and $\delta\in(0,1)$ with $h\ge(1-\varepsilon)h_\infty\delta$ everywhere. Any monic
+$p$ of degree $n$ is $\pi_n+r$ with $\deg r<n$, and $(\pi_n+r)^2\le r^2/(1-\delta)+\pi_n^2/\delta$. Hence
+\[
+\int p^2h\,m\ge(1-\varepsilon)h_\infty\Big(E_n^0+\int r^2m-(1-\delta)\int_{-A}^{A}(\pi_n+r)^2m\Big)
+\ge(1-\varepsilon)h_\infty E_n^0\Big(1-\frac{1-\delta}{\delta}\int_{-A}^Ap_n^2m\Big).
+\]
+So $E_n\sim h_\infty E_n^0$, which is the second statement. Then
+$b_n^2=E_n/E_{n-1}\sim E_n^0/E_{n-1}^0=\alpha^2n(n-1+\gamma)$.
+\end{proof}
+
+\subsection{Numerical checks}\label{sec:num}
+Here $\Jc=1$. The radius is obtained from the Taylor coefficients of $M$ alone, by extrapolating ratios, and the
+$b_n$ from the moments in exact arithmetic. Figures~\ref{fig:bn}, \ref{fig:density} and~\ref{fig:radius} show the
+ratios $b_n/n$, the rescaled density and the radius. Table~\ref{tab} compares them with Theorem~\ref{thm:lanczos}. A direct
+integration of $C'=-\int C^{q-1}(t-s)C(s)\,ds$ for $q=4$ reproduces \eqref{eq:rho} to four digits and gives
+$e^{R\omega}\rho(\omega)=1.41$ at $\omega=6$ and $10$, against $c_4=\sqrt2$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccccc}
+\toprule
+ & & \multicolumn{2}{c}{$b_n/(\alpha\sqrt{n(n-1+\gamma)})$} & \multicolumn{2}{c}{$E_n/(c_q\alpha^\gamma E^0_n)$}\\
+$q$ & $R_q$ & $n=10$ & $n=50$ & $n=10$ & $n=50$\\
+\midrule
+4 & 1.781861 & 1.000092 & 1.000004 & 0.9981 & 0.9996\\
+6 & 1.188117 & 0.999844 & 0.999995 & 1.0026 & 1.0005\\
+8 & 0.949572 & 0.999868 & 0.999996 & 1.0021 & 1.0004\\
+\bottomrule
+\end{tabular}
+\caption{The Lanczos coefficients and their products against Theorem~\ref{thm:lanczos}.}
+\label{tab}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=5.6cm,xlabel={$n$},ylabel={$b_n/n$},legend pos=north east,legend columns=3]
+\addplot[thick] table[x=n,y=r4]{fig/bn.dat};
+\addplot[thick,dashed] table[x=n,y=r6]{fig/bn.dat};
+\addplot[thick,dotted] table[x=n,y=r8]{fig/bn.dat};
+\addplot[gray] table[x=n,y=a4]{fig/bn.dat};
+\addplot[gray] table[x=n,y=a6]{fig/bn.dat};
+\addplot[gray] table[x=n,y=a8]{fig/bn.dat};
+\legend{$q=4$,$q=6$,$q=8$}
+\end{axis}
+\end{tikzpicture}
+\caption{The ratios $b_n/n$ for $n\le50$, computed from the exact moments, and the limits $\pi/(2R_q)$ of
+Theorem~\ref{thm:lanczos} (gray lines).}
+\label{fig:bn}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=5.6cm,xlabel={$\omega$},ylabel={$\omega^{1-\gamma}e^{R_q\omega}\rho(\omega)$},
+legend pos=north east]
+\addplot[thick] table[x=w,y=s4]{fig/density.dat};
+\addplot[thick,dashed] table[x=w,y=s6]{fig/density.dat};
+\addplot[gray] table[x=w,y=c4]{fig/density.dat};
+\addplot[gray] table[x=w,y=c6]{fig/density.dat};
+\legend{$q=4$,$q=6$}
+\end{axis}
+\end{tikzpicture}
+\caption{The rescaled density, obtained from a numerical solution of the equation for $C(t)$, and the constants
+$c_q/\Gamma(\gamma)$ of Theorem~\ref{thm:density} (gray lines).}
+\label{fig:density}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=5.6cm,xlabel={$q$},ylabel={$\Jc R_q\sqrt{2q}/\pi$},legend pos=north east]
+\addplot[thick,mark=*,mark size=1.3pt] table[x=q,y=value]{fig/radius.dat};
+\addplot[dashed] table[x=q,y=lower]{fig/radius.dat};
+\addplot[dotted,thick] table[x=q,y=upper]{fig/radius.dat};
+\legend{computed,lower bound,upper bound}
+\end{axis}
+\end{tikzpicture}
+\caption{The radius $R_q$ between the two bounds of Theorem~\ref{thm:radius}.}
+\label{fig:radius}
+\end{figure}
+
+\clearpage
+\section*{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{The next term.} The hypothesis asks for $b_n=\alpha n+\eta+o(1)$ \cite[eq.~(12)]{PCASA}. Does it hold
+with $\eta=\alpha(\gamma-1)/2$, as for the Meixner--Pollaczek comparison weight?
+The proof of Theorem~\ref{thm:density} stops short of this at Lemma~\ref{lem:limits}: its limits are taken by
+compactness, which gives no rate for the correction to the tail of $\rho$.
+\item \emph{Krylov complexity.} Parker et al.\ \cite{PCASA} relate linear growth to Krylov complexity $e^{2\alpha t}$.
+Does it hold here? Theorem~\ref{thm:lanczos} gives $b_n=\alpha n+o(n)$, and the comparison of $E_n$ with $E^0_n$ does
+not control the differences $b_{n+1}-b_n$, on which the complexity depends.
+\item \emph{Decay of $C$.} Numerically $C(t)$ decays exponentially. The proof of Proposition~\ref{prop:bounded} gives a
+resolvent bound up to the real axis and no continuation past it, so only $C\in L^2$. Is $\rho$ analytic in a strip?
+\item \emph{Positive temperature.} With the thermal inner product the fermion strings are no longer orthogonal. Then
+Lemma~\ref{lem:comm} has no analogue, because there is no tree description in which to compute $[X^*,X]$. The
+two-point function itself satisfies the Schwinger--Dyson equation \cite{He}.
+\item \emph{Indices that grow with $N$.} Parker et al.\ \cite{PCASA} note that the growth must stop at finite size.
+The statements here are for fixed $n$ after $N\to\infty$, because the count in \cite{S} which removes the other
+histories has a constant that depends on $n$ in an uncontrolled way.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The hypothesis whose leading-order form is proved here is due to Parker, Cao, Avdoshkin, Scaffidi and Altman
+\cite{PCASA}. The description of the large-$N$ limit and the facts of Section~\ref{sec:setting} are from \cite{S}. The
+commutation relations of up and down operators are studied by Stanley \cite{Stanley} and Fomin \cite{Fomin}, and the
+commutator method is that of Mourre \cite{Mourre}. This work was done with Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper}
+and working inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex
+Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research
+Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Code and data}
+The program \texttt{code/checks.py}, which accompanies this paper, produces the numbers of Section~\ref{sec:num} and
+the data of its figures, and checks Lemma~\ref{lem:comm} on small trees. It is written in Python with NumPy
+\cite{NumPy}. No other data are used. The source of the paper and the program are at
+\url{https://github.com/yspennstate/syk-lanczos-linear-growth}.
+
+\section*{AI declaration}
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. The author set the research direction. A session of Claude (model claude-sonnet-5-6, in Claude Code) proposed the statements, wrote the proofs,
+the programs and the text, and searched the literature. It started from the open problems of \cite{S}. A second session
+of the same model, which had written none of it, read the proofs and computed the Lanczos coefficients with its own
+program, and a third added the credits to earlier work and made the changes after that reading. No mathematician has
+checked the proofs. The argument rests on the work of others. The hypothesis is that of Parker, Cao, Avdoshkin, Scaffidi
+and Altman \cite{PCASA}. The positive commutator method is that of Mourre \cite{Mourre}. Commutators of up and down
+operators were studied by Stanley \cite{Stanley} and Fomin \cite{Fomin}. The description of walks by weighted Dyck paths
+is Flajolet's \cite{Fla}. Those results are theirs.
+
+\begin{thebibliography}{99}
+\bibitem{AD} A.~Avdoshkin and A.~Dymarsky, \emph{Euclidean operator growth and quantum chaos}, Phys. Rev. Research
+\textbf{2} (2020), 043234, arXiv:1911.09672.
+\bibitem{Fla} P.~Flajolet, \emph{Combinatorial aspects of continued fractions}, Discrete Math. \textbf{32} (1980),
+125--161.
+\bibitem{Fomin} S.~Fomin, \emph{Duality of graded graphs}, J. Algebraic Combin. \textbf{3} (1994), 357--404.
+\bibitem{He} Y.~He, \emph{Free energy and spectral edge of the SYK model}, 2026, arXiv:2607.18998.
+\bibitem{Kit} A.~Kitaev, \emph{A simple model of quantum holography}, talks at the KITP, 7 April and 27 May 2015.
+\bibitem{KLS} R.~Koekoek, P.~A.~Lesky and R.~F.~Swarttouw, \emph{Hypergeometric Orthogonal Polynomials and Their
+$q$-Analogues}, Springer, Berlin, 2010.
+\bibitem{LL} E.~Levin and D.~S.~Lubinsky, \emph{Orthogonal Polynomials for Exponential Weights}, Springer, New York,
+2001.
+\bibitem{Lopez} G.~L\'opez Lagomasino, \emph{Relative asymptotics for polynomials orthogonal on the real axis},
+Math. USSR-Sb. \textbf{65} (1990), 505--529.
+\bibitem{LMS} D.~S.~Lubinsky, H.~N.~Mhaskar and E.~B.~Saff, \emph{A proof of Freud's conjecture for exponential
+weights}, Constr. Approx. \textbf{4} (1988), 65--83.
+\bibitem{Lunt} O.~Lunt, T.~Kriecherbauer, K.~T.-R.~McLaughlin and C.~von Keyserlingk, \emph{Emergent random matrix
+universality in quantum operator dynamics}, Phys. Rev. X \textbf{16} (2026), 011033, arXiv:2504.18311.
+\bibitem{MS} J.~Maldacena and D.~Stanford, \emph{Remarks on the Sachdev-Ye-Kitaev model}, Phys. Rev. D \textbf{94}
+(2016), 106002, arXiv:1604.07818.
+\bibitem{Mourre} E.~Mourre, \emph{Absence of singular continuous spectrum for certain selfadjoint operators},
+Comm. Math. Phys. \textbf{78} (1981), 391--408.
+\bibitem{MVW} J.~Murugan, H.~J.~R.~Van Zyl and M.~Watanabe, \emph{Spectral topology and universal Krylov dynamics},
+2026, arXiv:2608.07258.
+\bibitem{NumPy} C.~R.~Harris et al., \emph{Array programming with NumPy}, Nature \textbf{585} (2020), 357--362.
+\bibitem{PCASA} D.~E.~Parker, X.~Cao, A.~Avdoshkin, T.~Scaffidi and E.~Altman, \emph{A universal operator growth
+hypothesis}, Phys. Rev. X \textbf{9} (2019), 041017, arXiv:1812.08657.
+\bibitem{RS} M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis,
+Self-Adjointness}, Academic Press, New York, 1975.
+\bibitem{SY} S.~Sachdev and J.~Ye, \emph{Gapless spin-fluid ground state in a random quantum Heisenberg magnet},
+Phys. Rev. Lett. \textbf{70} (1993), 3339--3342.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain framework}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{S} Y.~Shmalo, \emph{Lanczos coefficients of the Sachdev-Ye-Kitaev model at infinite temperature}, 2026,
+\url{https://github.com/yspennstate/syk-infinite-temperature-lanczos}, commit e331c70.
+\bibitem{Srad} Y.~Shmalo, \emph{The real singularity of the infinite-temperature SYK correlation function at large
+interaction order}, 2026, \url{https://github.com/yspennstate/syk-real-singularity-large-q}.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain: the method, with a worked example}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, doi:10.5281/zenodo.24156239.
+\bibitem{Stanley} R.~P.~Stanley, \emph{Differential posets}, J. Amer. Math. Soc. \textbf{1} (1988), 919--961.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Appendix: notation}
+\begin{longtable}{p{0.22\textwidth}p{0.72\textwidth}}
+\toprule
+Symbol & Meaning and first place\\
+\midrule
+\endhead
+$q$, $\Jc$, $\gamma$ & order of the couplings, their strength, $2/(q-2)$; Sections~\ref{sec:intro}, \ref{sec:setting}\\
+$\nu$, $\rho$, $C$, $b_n$ & limit spectral measure, its density, autocorrelation, Lanczos coefficients;
+Section~\ref{sec:intro}\\
+$M$, $R=R_q$, $c_q=c$ & solution of the Schwinger--Dyson equation, its radius, the blow-up constant;
+Section~\ref{sec:setting}\\
+$\TT$, $X$, $L$, $\mathsf C$, $\mathsf K$ & trees, the growth operator, $X+X^*$, $[X^*,X]$, number of internal nodes;
+Section~\ref{sec:trees}\\
+$A$, $\kappa$, $K_q$ & conjugate operator and constants; Section~\ref{sec:mourre}\\
+$\Sigma$, $G$, $\rho^{*(q-1)}$ & transform of $C^{q-1}$, boundary value of the transform of $C$, convolution power;
+Section~\ref{sec:equation}\\
+$\rho_\lambda$, $\rho_\lambda^\star$, $F_t$, $P$, $D_t$, $w$ & tilted densities, $M$ near the line $\Re\tau=R$, its
+size defect, the weight in \eqref{eq:w}; Section~\ref{sec:coherence}\\
+$\alpha$, $m$, $E_n$, $E_n^0$ & $\pi/(2R)$, comparison weight, least norms of monic polynomials;
+Section~\ref{sec:lanczos}\\
+\bottomrule
+\end{longtable}
+\end{document}
